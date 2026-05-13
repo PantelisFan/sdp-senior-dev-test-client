@@ -1,53 +1,41 @@
-# SDP Senior Dev Test Client
+# SDP Senior Dev Test — Client
 
-## Overview
-This repository contains the client application for the SDP Senior Developer test project.
+## Exercise
 
-## Prerequisites
-- Node.js (v14 or higher)
-- npm or yarn package manager
+This is an exercise for senior developer candidates. You are given a TypeScript API client that communicates with a mock REST API server (running on `http://localhost:3000`). The client fetches three resources: **Members**, **Teams**, and **Projects**.
 
-## Installation
+### Your Task
 
-1. Clone the repository:
-```bash
-git clone <repository-url>
-cd sdp-senior-dev-test-client
+The `fetch` helper in `src/fetch-helper.ts` currently makes a single, naive HTTP call with no error handling. There is a `TODO` comment marking what needs to be done:
+
+1. **Make fetching resilient & robust**. Implement the required logic with configurable options (max retries, backoff strategy, retryable status codes, etc.) using the `RetryOptions` interface and `fetchWithRetry` function that are already exported from the module.
+2. **Design an endpoint to fetch all datasources together**, parse the data and return them in a readable response.
+
+### What We're Looking For
+
+- Clean, idiomatic TypeScript
+- Thoughtful error handling (the `FetchError` class is provided for you)
+- Sensible default configuration with the ability to override
+
+### Project Structure
+
+```
+src/
+  client.ts        — ApiClient class with getMembers, getTeams, getProjects
+  fetch-helper.ts  — fetch wrapper (this is where your work goes)
+  types.ts         — Member, Team, Project interfaces
+  index.ts         — entry point / re-exports
+test/              — your tests go here
 ```
 
-2. Install dependencies:
+### Getting Started
+
 ```bash
 npm install
+npm start        # runs the client against localhost:3000
+npm test         # runs tests in test/
+npm run build    # compiles TypeScript
 ```
-
-## Running the Application
-
-To start the development server:
-```bash
-npm start
-```
-
-The application will be available at `http://localhost:3000`
-
-## Building for Production
-
-To create a production build:
-```bash
-npm run build
-```
-
-## Running Tests
-
-To run the test suite:
-```bash
-npm test
-```
-
-## Available Scripts
-
-- `npm start` - Start development server
-- `npm run build` - Create production build
-- `npm test` - Run tests
 - `npm run lint` - Run code linter
 
 ## Contributing
