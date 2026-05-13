@@ -8,8 +8,8 @@ This is an exercise for senior developer candidates. You are given a TypeScript 
 
 The `fetch` helper in `src/fetch-helper.ts` currently makes a single, naive HTTP call with no error handling. There is a `TODO` comment marking what needs to be done:
 
-1. **Make fetching resilient & robust**. Implement the required logic with configurable options (max retries, backoff strategy, retryable status codes, etc.) using the `RetryOptions` interface and `fetchWithRetry` function that are already exported from the module.
-2. **Design an endpoint to fetch all datasources together**, parse the data and return them in a readable response.
+1. **Make fetching resilient & robust** — Implement retry logic with configurable options (max retries, backoff strategy, retryable status codes, etc.). A `FetchError` class is provided for you to use.
+2. **Design an endpoint to fetch all data sources together** — Add a method to the `ApiClient` that fetches members, teams, and projects in a single call, parses the data, and returns them in a structured response.
 
 ### What We're Looking For
 
